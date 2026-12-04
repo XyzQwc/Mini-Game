@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070a12">
+  <title>Untuk Nafisa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="glow glow--pink" aria-hidden="true"></div>
+  <div class="glow glow--cyan" aria-hidden="true"></div>
+
+  <main class="app">
+    <!-- INTRO -->
+    <section class="screen screen--active" id="screen-intro" aria-labelledby="intro-title">
+      <div class="hud">
+        <span class="hud__dot"></span>
+        Player detected
+      </div>
+
+      <h1 class="title" id="intro-title">
+        Hai, <span class="gradient">Nafisa</span> 👾
+      </h1>
+
+      <p class="lead">
+        Ada satu pesan buat kamu. Tapi biar seru, kamu harus menangin
+        mini-game dulu. Tenang, cuma 20 detik—cukup buat bikin penasaran.
+      </p>
+
+      <div class="stat-row" aria-label="Info misi">
+        <div class="stat">
+          <span class="stat__label">Mode</span>
+          <strong>Normal</strong>
+        </div>
+        <div class="stat">
+          <span class="stat__label">Durasi</span>
+          <strong>20s</strong>
+        </div>
+        <div class="stat">
+          <span class="stat__label">Player</span>
+          <strong>Nafisa</strong>
+        </div>
+      </div>
+
+      <button class="btn btn--primary" id="btn-start" type="button">
+        Mulai Misi <span aria-hidden="true">→</span>
+      </button>
+
+      <p class="hint">Gak perlu skill pro. Cuma butuh jempol dan sedikit rasa penasaran. 😌</p>
+    </section>
+
+    <!-- GAME -->
+    <section class="screen" id="screen-game" aria-labelledby="game-title">
+      <div class="panel">
+        <div class="game-top">
+          <div class="game-stat">
+            <span class="stat__label">Skor</span>
+            <strong><span id="score">0</span><span class="muted"> / 10</span></strong>
+          </div>
+          <div class="game-stat game-stat--right">
+            <span class="stat__label">Waktu</span>
+            <strong><span id="timer">20</span><span class="muted">s</span></strong>
+          </div>
+        </div>
+
+        <h2 class="sr-only" id="game-title">Tangkap 10 hati sebelum waktu habis</h2>
+
+        <div class="playfield" id="playfield">
+          <div class="playfield__hint" id="playfield-hint">
+            Tangkap 10 hati!
+            <span>sebelum waktu habis</span>
+          </div>
+        </div>
+
+        <div class="progress" aria-hidden="true">
+          <div class="progress__fill" id="progress-fill"></div>
+        </div>
+
+        <p class="hint hint--center" id="game-status">Hati bakal muncul random. Siap-siap ya.</p>
+      </div>
+    </section>
+
+    <!-- RESULT -->
+    <section class="screen" id="screen-result" aria-labelledby="result-title">
+      <div class="panel panel--center">
+        <div class="result-emoji" id="result-emoji" aria-hidden="true">🏆</div>
+        <h2 class="result-title" id="result-title">Mission Clear!</h2>
+        <p class="lead lead--small" id="result-copy"></p>
+
+        <div class="result-stats">
+          <div class="stat">
+            <span class="stat__label">Hati</span>
+            <strong id="result-score">10/10</strong>
+          </div>
+          <div class="stat">
+            <span class="stat__label">Sisa waktu</span>
+            <strong id="result-time">10s</strong>
+          </div>
+        </div>
+
+        <button class="btn btn--primary" id="btn-open" type="button">
+          Buka Pesan 💌
+        </button>
+        <button class="btn btn--ghost" id="btn-retry" type="button">
+          Main Lagi
+        </button>
+      </div>
+    </section>
+
+    <!-- LETTER -->
+    <section class="screen" id="screen-letter" aria-labelledby="letter-title">
+      <article class="letter">
+        <div class="letter__top">
+          <span class="label">Incoming message</span>
+          <span class="label">Dari: Reza</span>
+        </div>
+
+        <h2 class="letter__title" id="letter-title">Nafisa,</h2>
+
+        <div class="letter__body">
+          <p>
+            Aku suka sama kamu. Bukan cuma karena kamu asik diajak main,
+            atau karena kamu selalu bikin suasana jadi rame. Tapi cara
+            kamu ngobrol, cara kamu ketawa, cara kamu bikin hari biasa, Jadi hari penuh warna.
+          </p>
+          <p>
+            Mungkin ini bukan cara paling mulus buat bilang. Tapi aku pengen
+            kamu tau, dan aku gak mau cuma jadi penonton terus.
+          </p>
+          <p class="letter__punch">Jadi, satu pertanyaan terakhir...</p>
+        </div>
+
+        <div class="question" id="question">
+          <p class="label">Pertanyaan final</p>
+          <h3>Mau gak kamu jadi pacar aku?</h3>
+          <p class="question__note">
+            Tenang, aku nggak bakal maksa kamu jadi pacar aku. 
+            Aku cuman mau confess ke kamu, dan satu hal Terakhir:
+            Aku siap terima apapun jawaban kamu 😆😁.
+          </p>
+          <div class="actions">
+            <button class="btn btn--primary" id="btn-yes" type="button">Mau, dong! 💜</button>
+            <button class="btn btn--ghost" id="btn-no" type="button">Nanti dulu</button>
+          </div>
+        </div>
+
+        <div class="answer" id="answer-yes" hidden>
+          <div class="answer__emoji" aria-hidden="true">🥳</div>
+          <h3>Yeay, akhirnya! 🥳</h3>
+          <p>
+            Makasih udah jawab. Aku janji nggak bakal bikin kamu nyesel—aku
+            bakal jadi orang yang bisa kamu andelin, kapanpun itu Aku selalu ada
+            buat kamu😆
+          </p>
+          <p class="answer__small">
+            Sekarang aku pengen denger jawaban langsung dari kamu. Jangan lupa
+            chat aku, ya. 😌
+          </p>
+        </div>
+
+        <div class="answer" id="answer-no" hidden>
+          <div class="answer__emoji" aria-hidden="true">🌙</div>
+          <h3>Santai, no pressure</h3>
+          <p>
+            Makasih udah main sampai selesai. Kalau kamu masih butuh waktu,
+            aku ngerti. Aku nggak bakal maksa—aku tetap di sini, dan siap
+            terima apapun jawabanmu😉.
+          </p>
+          <button class="btn btn--ghost" id="btn-back" type="button">Balik ke pesan</button>
+        </div>
+
+        <p class="letter__foot">Copyright (c) 2026 Reza All Rights Reserved.</p>
+      </article>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
